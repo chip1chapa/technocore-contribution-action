@@ -1,0 +1,24 @@
+name: "Technocore Contribution"
+description: "Automatically record a signed contribution proof to Technocore when your repo is pushed."
+author: "Technocore community"
+branding:
+  icon: "check-circle"
+  color: "blue"
+
+inputs:
+  identity_pem:
+    description: "The encrypted Ed25519 identity.pem content (base64 encoded)"
+    required: true
+  passphrase:
+    description: "Passphrase for the identity.pem"
+    required: true
+  artifact_url:
+    description: "Override the artifact URL (default: GitHub repo URL)"
+    required: false
+  commit:
+    description: "Override the commit SHA (default: GITHUB_SHA)"
+    required: false
+
+runs:
+  using: "docker"
+  image: "Dockerfile"
